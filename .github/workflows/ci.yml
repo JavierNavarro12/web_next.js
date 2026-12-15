@@ -74,7 +74,8 @@ jobs:
           start: npm start
           wait-on: 'http://localhost:3000'
           wait-on-timeout: 120
-          browser: chrome
+          # Electron y no chrome: Chrome 158 del runner rompe Cypress < 16.3 al cambiar de spec (cypress-io/cypress#35195)
+          browser: electron
       - name: Subir capturas de fallos
         if: failure()
         uses: actions/upload-artifact@v4
