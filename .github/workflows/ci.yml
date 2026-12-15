@@ -62,7 +62,8 @@ jobs:
         with:
           node-version: 20
       - name: Run Cypress
-        uses: cypress-io/github-action@v6
+        # v7.4.4+: con Node >= 24.20 en el runner, el ping de la v6 falla al primer intento (cypress-io/github-action#1873)
+        uses: cypress-io/github-action@v7
         env:
           NEXT_PUBLIC_EMAILJS_USER_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_USER_ID }}
           NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_SERVICE_ID }}
@@ -73,7 +74,8 @@ jobs:
           start: npm start
           wait-on: 'http://localhost:3000'
           wait-on-timeout: 120
-          browser: chrome
+          # Electron y no chrome: Chrome 158 del runner rompe Cypress < 16.3 al cambiar de spec (cypress-io/cypress#35195)
+          browser: electron
       - name: Subir capturas de fallos
         if: failure()
         uses: actions/upload-artifact@v4
