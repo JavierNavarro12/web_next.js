@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import emailjs from '@emailjs/browser';
 import { EMAILJS_CONFIG } from '../../config/emailjs';
 import { logger } from '../../utils/logger';
+import { markSuggested, wasRecentlySuggested } from '../../utils/suggestionDedup';
 
 // Inicializar EmailJS una sola vez desde configuración (sin hardcodear claves)
 emailjs.init(EMAILJS_CONFIG.USER_ID);
@@ -22,10 +23,28 @@ export default function AddAIToolModal({ isOpen, onClose }: AddAIToolModalProps)
     isOwnTool: false,
   });
   const [showSuccess, setShowSuccess] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const sendingRef = useRef(false);
+
+  const showToast = (message: string) => {
+    const el = document.createElement('div');
+    el.textContent = message;
+    el.className =
+      'fixed bottom-6 left-1/2 -translate-x-1/2 bg-red-600 text-white px-4 py-2 rounded shadow-lg z-[1000]';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sendingRef.current) return;
+    if (wasRecentlySuggested(formData.toolUrl)) {
+      showToast('Ya hemos recibido esta sugerencia. ¡Gracias! La revisaremos pronto.');
+      return;
+    }
 
+    sendingRef.current = true;
+    setIsSending(true);
     try {
       // Enviar email usando EmailJS
       const result = await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, {
@@ -38,6 +57,7 @@ export default function AddAIToolModal({ isOpen, onClose }: AddAIToolModalProps)
       if (process.env.NODE_ENV !== 'production') {
         console.log('Email enviado exitosamente:', result);
       }
+      markSuggested(formData.toolUrl);
       setShowSuccess(true);
       // Cerrar después de 3 segundos
       setTimeout(() => {
@@ -46,12 +66,10 @@ export default function AddAIToolModal({ isOpen, onClose }: AddAIToolModalProps)
       }, 3000);
     } catch (error) {
       logger.error('Error al enviar email de sugerencia', error);
-      const el = document.createElement('div');
-      el.textContent = 'Error al enviar la sugerencia. Por favor, inténtalo de nuevo.';
-      el.className =
-        'fixed bottom-6 left-1/2 -translate-x-1/2 bg-red-600 text-white px-4 py-2 rounded shadow-lg z-[1000]';
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      showToast('Error al enviar la sugerencia. Por favor, inténtalo de nuevo.');
+    } finally {
+      sendingRef.current = false;
+      setIsSending(false);
     }
   };
 
@@ -181,7 +199,8 @@ export default function AddAIToolModal({ isOpen, onClose }: AddAIToolModalProps)
 
               <button
                 type="submit"
-                className="w-full bg-white hover:bg-gray-100 text-black font-semibold py-3 px-6 rounded-lg transition-colors"
+                disabled={isSending}
+                className="w-full bg-white hover:bg-gray-100 text-black font-semibold py-3 px-6 rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 Enviar Sugerencia
               </button>
