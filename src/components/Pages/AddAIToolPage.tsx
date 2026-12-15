@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 // import { XMarkIcon, ArrowLeftIcon } from '@heroicons/react/24/outline';
 import emailjs from '@emailjs/browser';
 import { EMAILJS_CONFIG } from '../../config/emailjs';
 import MobileHeader from '../Header/MobileHeader';
 import Footer from '../Footer/Footer';
 import { logger } from '../../utils/logger';
+import { markSuggested, wasRecentlySuggested } from '../../utils/suggestionDedup';
 
 // Inicializar EmailJS una sola vez
 if (EMAILJS_CONFIG.USER_ID) {
@@ -38,10 +39,19 @@ export default function AddAIToolPage({
   });
   const [showSuccess, setShowSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const sendingRef = useRef(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sendingRef.current) return;
+    if (wasRecentlySuggested(formData.toolUrl)) {
+      setErrorMsg('Ya hemos recibido esta sugerencia. ¡Gracias! La revisaremos pronto.');
+      return;
+    }
 
+    sendingRef.current = true;
+    setIsSending(true);
     try {
       if (
         process.env.NODE_ENV !== 'test' &&
@@ -58,6 +68,7 @@ export default function AddAIToolPage({
       });
 
       logger.info('Email enviado exitosamente:', result);
+      markSuggested(formData.toolUrl);
       setShowSuccess(true);
       setErrorMsg('');
       // Cerrar después de 3 segundos
@@ -75,6 +86,9 @@ export default function AddAIToolPage({
       ) {
         window.alert('Error al enviar la sugerencia. Por favor, inténtalo de nuevo.');
       }
+    } finally {
+      sendingRef.current = false;
+      setIsSending(false);
     }
   };
 
@@ -207,7 +221,8 @@ export default function AddAIToolPage({
 
                 <button
                   type="submit"
-                  className="w-full bg-white hover:bg-gray-100 text-black font-semibold py-3 px-6 rounded-lg transition-colors"
+                  disabled={isSending}
+                  className="w-full bg-white hover:bg-gray-100 text-black font-semibold py-3 px-6 rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   Enviar Sugerencia
                 </button>

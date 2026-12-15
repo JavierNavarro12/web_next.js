@@ -45,6 +45,7 @@ describe('AddAIToolPage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     jest.useFakeTimers();
+    localStorage.clear();
   });
 
   afterEach(() => {
