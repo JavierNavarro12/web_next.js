@@ -62,7 +62,8 @@ jobs:
         with:
           node-version: 20
       - name: Run Cypress
-        uses: cypress-io/github-action@v6
+        # v7.4.4+: con Node >= 24.20 en el runner, el ping de la v6 falla al primer intento (cypress-io/github-action#1873)
+        uses: cypress-io/github-action@v7
         env:
           NEXT_PUBLIC_EMAILJS_USER_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_USER_ID }}
           NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${{ vars.NEXT_PUBLIC_EMAILJS_SERVICE_ID }}
@@ -71,8 +72,7 @@ jobs:
         with:
           build: npm run build
           start: npm start
-          # 127.0.0.1 y no localhost: en el runner localhost resuelve a ::1 y wait-on corta al primer intento
-          wait-on: 'http://127.0.0.1:3000'
+          wait-on: 'http://localhost:3000'
           wait-on-timeout: 120
           browser: chrome
       - name: Subir capturas de fallos
