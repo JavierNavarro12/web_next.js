@@ -34,8 +34,13 @@ describe.each([
   ['AddAIToolPage', () => <AddAIToolPage {...pageProps} />],
 ])('%s: reenvíos', (_name, ui) => {
   beforeEach(() => {
+    jest.useFakeTimers();
     localStorage.clear();
     (emailjs.send as jest.Mock).mockClear();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('varios envíos seguidos mientras el primero está en curso mandan un solo correo', async () => {

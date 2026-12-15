@@ -45,10 +45,28 @@ describe('suggestionDedup', () => {
     expect(Object.keys(stored)).toEqual(['new.com']);
   });
 
-  it('no rompe con datos corruptos en localStorage', () => {
-    localStorage.setItem('aifinder:suggested-tools', '{no es json');
-    expect(wasRecentlySuggested('https://a.com')).toBe(false);
-    markSuggested('https://a.com');
-    expect(wasRecentlySuggested('https://a.com')).toBe(true);
+  it('distingue herramientas que solo cambian en la query o en las mayúsculas de la ruta', () => {
+    markSuggested('https://play.google.com/store/apps/details?id=com.toolA', 0);
+    expect(wasRecentlySuggested('https://play.google.com/store/apps/details?id=com.toolB', 1)).toBe(
+      false,
+    );
+    markSuggested('https://huggingface.co/spaces/Org/ToolA', 0);
+    expect(wasRecentlySuggested('https://huggingface.co/spaces/org/toola', 1)).toBe(false);
   });
+
+  it('normaliza igual las URLs que no se pueden parsear', () => {
+    expect(normalizeSuggestionUrl('www.happywanai.art/')).toBe(
+      normalizeSuggestionUrl('https://happywanai.art/'),
+    );
+  });
+
+  it.each(['{no es json', 'null', '5', '"texto"', '[1,2]', '{"a.com":"x"}'])(
+    'no rompe con datos corruptos en localStorage: %s',
+    (stored) => {
+      localStorage.setItem('aifinder:suggested-tools', stored);
+      expect(wasRecentlySuggested('https://a.com')).toBe(false);
+      markSuggested('https://a.com');
+      expect(wasRecentlySuggested('https://a.com')).toBe(true);
+    },
+  );
 });

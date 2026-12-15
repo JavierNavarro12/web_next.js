@@ -7,15 +7,25 @@ const BLOCK_MS = 24 * 60 * 60 * 1000;
 export function normalizeSuggestionUrl(url: string): string {
   try {
     const u = new URL(url.trim());
-    return (u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '')).toLowerCase();
+    // El host ya viene en minúsculas; ruta y query distinguen herramientas (play.google.com/...?id=)
+    return u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + u.search;
   } catch {
-    return url.trim().toLowerCase();
+    return url
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .replace(/^www\./, '')
+      .replace(/\/+$/, '');
   }
 }
 
 function readSent(): Record<string, number> {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return {};
+    return Object.fromEntries(
+      Object.entries(stored).filter(([, sentAt]) => typeof sentAt === 'number'),
+    ) as Record<string, number>;
   } catch {
     return {};
   }
