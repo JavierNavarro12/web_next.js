@@ -1282,25 +1282,25 @@ const allArticles: Article[] = [
       {
         title: 'Cuánto cuesta: lo gratis y los tres planes',
         paragraphs: [
-          'Flow no se contrata por separado: los créditos van dentro de las suscripciones Google AI, las mismas que dan acceso a Gemini. A agosto de 2026, con precios de la página oficial, el escalado es este:',
+          'Flow no se contrata por separado: los créditos van dentro de las suscripciones Google AI, las mismas que dan acceso a Gemini. A diciembre de 2026, con precios para España de la página oficial, el escalado es este:',
         ],
         table: {
           headers: ['Plan', 'Precio', 'Qué supone en Flow'],
           rows: [
-            ['Gratis', '0 $', '50 créditos al día renovables; Veo con límites, marca de agua'],
+            ['Gratis', '0 €', '50 créditos al día renovables; Veo con límites, marca de agua'],
             [
               'Google AI Plus',
-              '4,99 $/mes',
+              '4,99 €/mes',
               'Más créditos mensuales; suficiente para uso ocasional',
             ],
             [
               'Google AI Pro',
-              '19,99 $/mes',
+              '21,99 €/mes',
               'Bolsa de créditos amplia y acceso a los modelos Veo más capaces',
             ],
             [
               'Google AI Ultra',
-              'desde 99,99 $/mes',
+              'desde 99,99 €/mes',
               'Para producción intensiva: la mayor asignación de créditos y novedades antes',
             ],
           ],
@@ -1317,7 +1317,7 @@ const allArticles: Article[] = [
       {
         title: '¿Merece la pena en 2026?',
         paragraphs: [
-          'Si generas vídeo con IA de forma ocasional, sí, y probablemente sin pagar: los 50 créditos diarios dan para mantener el pulso a la herramienta y sacar alguna pieza puntual con paciencia. Si produces contenido con regularidad, el plan Pro de 19,99 $ es el punto razonable: créditos de sobra para trabajar y acceso a los modelos buenos, por menos de lo que cuestan las herramientas de vídeo especializadas.',
+          'Si generas vídeo con IA de forma ocasional, sí, y probablemente sin pagar: los 50 créditos diarios dan para mantener el pulso a la herramienta y sacar alguna pieza puntual con paciencia. Si produces contenido con regularidad, el plan Pro de 21,99 € es el punto razonable: créditos de sobra para trabajar y acceso a los modelos buenos, por menos de lo que cuestan las herramientas de vídeo especializadas.',
           'La comparación honesta: Runway sigue dando más control profesional de edición, Kling compite de tú a tú en calidad de imagen, y para avatares corporativos lo suyo es Synthesia o HeyGen, que son otra categoría. Pero como estudio generalista de texto e imagen a vídeo, con sonido incluido y capa gratuita real, Flow es hoy el punto de entrada más sensato. En nuestra ficha de Google Flow tienes los precios al detalle, y en el directorio, sus alternativas por categoría.',
         ],
       },

@@ -6314,7 +6314,7 @@ export const comparisons: Comparison[] = [
         [
           'Precio de entrada de pago',
           'Starter desde 6 $/mes',
-          'Premium desde 11,99 $/mes (facturación anual)',
+          'Premium desde 11,58 $/mes (facturación anual)',
         ],
         [
           'Perfil ideal',
@@ -6353,7 +6353,7 @@ export const comparisons: Comparison[] = [
       {
         title: 'Precios: modelos distintos, no directamente comparables',
         paragraphs: [
-          'ElevenLabs cobra por créditos, que se traducen aproximadamente en minutos de audio generado: el plan gratuito ronda los 10 minutos al mes sin licencia comercial, Starter cuesta 6 $/mes, Creator 22 $/mes, Pro 99 $/mes, y hay planes Scale (299 $/mes) y Business (990 $/mes) para volúmenes mayores. Speechify, en su producto de lector, tiene un plan Free y un Premium desde 11,99 $/mes con facturación anual, con hasta 2.500 páginas por documento, 50 documentos al día y OCR incluido; Studio se cotiza aparte.',
+          'ElevenLabs cobra por créditos, que se traducen aproximadamente en minutos de audio generado: el plan gratuito ronda los 10 minutos al mes sin licencia comercial, Starter cuesta 6 $/mes, Creator 22 $/mes, Pro 99 $/mes, y hay planes Scale (299 $/mes) y Business (990 $/mes) para volúmenes mayores. Speechify, en su producto de lector, tiene un plan Free y un Premium desde 11,58 $/mes con facturación anual, con hasta 2.500 páginas por documento, 50 documentos al día y OCR incluido; Studio se cotiza aparte.',
           'Son estructuras pensadas para necesidades distintas: pagar por minutos generados frente a pagar por acceso a un lector con límites de uso diario. Antes de decidir conviene comprobar las tarifas vigentes en las webs oficiales de cada producto, porque tanto los precios como los límites de los planes gratuitos cambian con cierta frecuencia.',
         ],
       },
@@ -6382,7 +6382,7 @@ export const comparisons: Comparison[] = [
       {
         question: '¿Cuánto cuestan realmente?',
         answer:
-          'ElevenLabs va por créditos: Free 0 $, Starter 6 $/mes, Creator 22 $/mes, Pro 99 $/mes, Scale 299 $/mes y Business 990 $/mes. Speechify tiene Free 0 $ y Premium desde 11,99 $/mes con facturación anual (hasta 2.500 páginas por documento y 50 documentos diarios); Studio se paga aparte. Son estructuras distintas, así que compara según tu uso real y comprueba las tarifas vigentes en las webs oficiales, porque pueden cambiar.',
+          'ElevenLabs va por créditos: Free 0 $, Starter 6 $/mes, Creator 22 $/mes, Pro 99 $/mes, Scale 299 $/mes y Business 990 $/mes. Speechify tiene Free 0 $ y Premium desde 11,58 $/mes con facturación anual (hasta 2.500 páginas por documento y 50 documentos diarios); Studio se paga aparte. Son estructuras distintas, así que compara según tu uso real y comprueba las tarifas vigentes en las webs oficiales, porque pueden cambiar.',
       },
     ],
   },
