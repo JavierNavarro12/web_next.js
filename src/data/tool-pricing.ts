@@ -318,32 +318,34 @@ export const toolPricing: Record<string, ToolPricing> = {
   'Adobe Firefly': {
     name: 'Adobe Firefly',
     model: 'freemium',
-    freeTier: null,
+    freeTier:
+      'Plan Firefly gratis con generaciones diarias gratuitas y limitadas de imagen y vídeo.',
     plans: [
       {
         name: 'Firefly Standard',
-        price: '9,99 US$/mes',
-        notes: '2.000 créditos generativos al mes; entrada para uso ocasional de imagen y vídeo.',
+        price: '11,17 €/mes',
+        notes: '2.000 créditos al mes: hasta 400 imágenes y 20 vídeos de cinco segundos.',
       },
       {
         name: 'Firefly Pro',
-        price: '19,99 US$/mes',
-        notes: '4.000 créditos al mes, para quien genera vídeo y audio con frecuencia.',
+        price: '22,36 €/mes',
+        notes: '4.000 créditos al mes: hasta 800 imágenes y 40 vídeos de cinco segundos.',
       },
       {
         name: 'Firefly Pro Plus',
-        price: '49,99 US$/mes (oferta a 34,97 US$/mes)',
-        notes: '10.000 créditos al mes y generaciones ilimitadas en más modelos el primer año.',
+        price: '55,91 €/mes',
+        notes: '10.000 créditos al mes: hasta 2.000 imágenes y 100 vídeos de cinco segundos.',
       },
       {
         name: 'Firefly Premium',
-        price: '199,99 US$/mes (oferta a 139,91 US$/mes)',
-        notes: '50.000 créditos al mes; para producción intensiva de vídeo 4K y modelos premium.',
+        price: '223,68 €/mes',
+        notes: '50.000 créditos al mes y acceso ilimitado a Adobe Firefly Video Model.',
       },
     ],
     notes:
-      'Todos los precios son mensuales y en US$: la página de planes no ofrece selector anual. Pro Plus y Premium tienen una oferta limitada del 30% de descuento el primer año, vigente hasta el 26 de agosto. adobe.com bloquea WebFetch y curl (timeout), así que la tabla se leyó a través del fragmento oficial de contenido alojado en www.adobe.com. La página de planes solo enlaza a prueba gratuita y no detalla los límites de un plan gratuito permanente, por eso dejo freeTier a null.',
-    sourceUrl: 'https://www.adobe.com/products/firefly/plans.html',
+      'Precios mensuales para particulares en España, IVA incluido. Todos los planes de pago incluyen generaciones estándar ilimitadas de imágenes y gráficos vectoriales; los créditos se gastan en vídeo, audio y modelos premium. Standard, Pro y Pro Plus tienen prueba gratuita.',
+    sourceUrl: 'https://www.adobe.com/es/products/firefly/plans.html',
+    checkedAt: 'diciembre de 2026',
   },
   FLUX: {
     name: 'FLUX',
@@ -1907,24 +1909,25 @@ export const toolPricing: Record<string, ToolPricing> = {
     name: 'Speechify',
     model: 'freemium',
     freeTier:
-      'Voces básicas (10 voces sintéticas), velocidad máxima de 1,5x; sin límite declarado de minutos ni palabras en la página oficial',
+      'Voces básicas (10 voces estándar), velocidad máxima de 1,5x, hasta 5 archivos subidos y dictado por voz; sin límite declarado de minutos ni palabras en la página oficial',
     plans: [
       {
         name: 'Free',
         price: '0 USD/mes',
-        notes: '10 voces básicas, velocidad hasta 1,5x, text-to-speech estándar',
+        notes: '10 voces estándar, velocidad hasta 1,5x, hasta 5 archivos subidos',
       },
       {
         name: 'Premium',
         price:
-          '29 USD/mes (mensual) · ~11,58 USD/mes facturado anualmente (~139 USD/año, ahorro del 60 %)',
+          '29 USD/mes (mensual) · ~11,58 USD/mes facturado anualmente (139 USD/año, ahorro del 60 %)',
         notes:
-          'Más de 1000 voces de alta calidad, más de 60 idiomas, velocidad hasta 5x, resúmenes IA, integración con Drive/Dropbox/OneDrive, dictado y podcasts IA',
+          'Más de 400 voces naturales en más de 60 idiomas, velocidad hasta 4,5x, dictado ilimitado, cuestionarios y podcasts IA a partir de documentos',
       },
     ],
     notes:
       'La web muestra 29 USD/mes como precio destacado, que corresponde a la facturación mensual. El precio anual equivale a unos 11,58 USD/mes (139 USD/año). Speechify también tiene productos separados (Speechify Studio y API) con precios distintos no incluidos aquí.',
     sourceUrl: 'https://speechify.com/pricing',
+    checkedAt: 'diciembre de 2026',
   },
   Imagen: {
     name: 'Imagen',
@@ -2019,29 +2022,28 @@ export const toolPricing: Record<string, ToolPricing> = {
     name: 'Google Flow',
     model: 'freemium',
     freeTier:
-      '50 créditos de Flow al día, renovables diariamente. Acceso a generación de vídeo con Veo 3.1 e imágenes sin necesidad de suscripción.',
+      '50 puntos de Google Flow al día sin suscripción. En horas punta (aprox. de 14:00 a 17:00 UTC) puede no dejar generar vídeo sin suscripción; las imágenes siguen disponibles.',
     plans: [
       {
         name: 'Google AI Plus',
-        price: '4,99 USD/mes',
-        notes: '200 créditos de Flow al mes. Acceso mejorado a modelos de imagen y vídeo.',
+        price: '4,99 €/mes',
+        notes: '200 puntos de Google Flow adicionales al mes, además de los 50 diarios.',
       },
       {
         name: 'Google AI Pro',
-        price: '19,99 USD/mes',
-        notes:
-          '1.000 créditos de Flow al mes. Procesamiento prioritario e integración completa con Google Workspace.',
+        price: '21,99 €/mes',
+        notes: '1.000 puntos de Google Flow adicionales al mes.',
       },
       {
         name: 'Google AI Ultra',
-        price: '99,99 USD/mes o 199,99 USD/mes',
-        notes:
-          '10.000 créditos/mes en el plan a 99,99 USD; 25.000 créditos/mes en el plan a 199,99 USD. Máxima prioridad y acceso anticipado a nuevas funciones.',
+        price: '99,99 €/mes o 219,99 €/mes',
+        notes: '10.000 puntos adicionales al mes en el plan de entrada y 25.000 en el superior.',
       },
     ],
     notes:
-      'Google Flow es la evolución de VideoFX, lanzada en mayo de 2025, e integrada en febrero de 2026 con Whisk e ImageFX en un único estudio creativo. Los créditos de Flow son distintos de los créditos de Gemini; el número de segundos de vídeo por crédito varía según el modelo empleado (Veo 3.1 consume más que los modelos de imagen). La URL labs.google/fx/tools/flow sigue siendo válida.',
-    sourceUrl: 'https://labs.google/fx/tools/flow',
+      'Precios para España con IVA, según la página de planes de IA de Google. Lo que antes eran créditos Google los llama ahora puntos de Google Flow; los puntos que gasta cada generación dependen del modelo (Veo 3.1 consume más que los de imagen). Google Flow es la evolución de VideoFX, lanzada en mayo de 2025, e integrada en febrero de 2026 con Whisk e ImageFX en un único estudio creativo.',
+    sourceUrl: 'https://one.google.com/intl/es_es/about/google-ai-plans/',
+    checkedAt: 'diciembre de 2026',
   },
   Falcon: {
     name: 'Falcon LLM',

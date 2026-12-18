@@ -839,7 +839,7 @@ export const toolDetails: Record<string, ToolDetail> = {
       'Calidad artística algo por detrás de rivales especializados',
     ],
     pricingNote:
-      'Firefly sigue un modelo freemium: hay un uso gratuito con un número limitado de créditos generativos al mes y planes de pago que amplían esa cuota, además de estar incluido en las suscripciones de Creative Cloud. El coste depende del plan de Adobe contratado.',
+      'Firefly sigue un modelo freemium: el plan gratuito da generaciones diarias limitadas de imagen y vídeo, y los planes de pago empiezan en 11,17 € al mes (Firefly Standard, IVA incluido) con 2.000 créditos. Todos los de pago incluyen imágenes estándar ilimitadas; los créditos se gastan en vídeo, audio y modelos premium.',
     faqs: [
       {
         question: '¿Qué es Adobe Firefly?',
@@ -849,7 +849,7 @@ export const toolDetails: Record<string, ToolDetail> = {
       {
         question: '¿Adobe Firefly es gratis?',
         answer:
-          'Firefly ofrece un uso gratuito con créditos generativos limitados cada mes. Para un volumen mayor hace falta un plan de pago o una suscripción de Creative Cloud que incluya más créditos.',
+          'Sí, tiene un plan Firefly gratis con generaciones diarias limitadas de imágenes y vídeo. Para más volumen, Firefly Standard cuesta 11,17 € al mes en España e incluye 2.000 créditos, unas 400 imágenes o 20 vídeos de cinco segundos, además de imágenes estándar ilimitadas.',
       },
       {
         question: '¿Las imágenes de Firefly se pueden usar comercialmente?',
@@ -1591,7 +1591,7 @@ export const toolDetails: Record<string, ToolDetail> = {
       {
         question: '¿Speechify es gratis?',
         answer:
-          'Ofrece una versión gratuita con voces básicas y límites de velocidad, suficiente para un uso ligero. Las voces más naturales, la lectura más rápida y las funciones avanzadas requieren una suscripción de pago.',
+          'Ofrece una versión gratuita con 10 voces estándar, velocidad de hasta 1,5x y hasta 5 archivos subidos, suficiente para un uso ligero. Las más de 400 voces naturales, la lectura hasta 4,5x y las funciones de IA requieren Premium, que cuesta 29 $ al mes o 139 $ al año.',
       },
     ],
   },
@@ -2360,7 +2360,7 @@ export const toolDetails: Record<string, ToolDetail> = {
       'Menos control fino que una suite de edición profesional',
     ],
     pricingNote:
-      'Google Flow se usa con un sistema de créditos que se renuevan cada día sin coste. Para producir más volumen hay que pasar por una suscripción de Google AI, cuyos planes suben el número de créditos y dan acceso a los modelos Veo más capaces.',
+      'Google Flow da 50 puntos gratis al día a cualquier cuenta, sin suscripción. Para producir más volumen hay que pasar por un plan de Google AI, desde 4,99 € al mes en España, que suma puntos mensuales y evita el corte de vídeo en horas punta que tienen los usuarios gratuitos.',
     faqs: [
       {
         question: '¿Qué es Google Flow?',
@@ -2375,7 +2375,12 @@ export const toolDetails: Record<string, ToolDetail> = {
       {
         question: '¿Google Flow es gratis?',
         answer:
-          'Tiene una capa gratuita con créditos que se renuevan a diario, suficiente para probarlo y generar algunos clips cada día. Para un uso continuado hace falta una suscripción de Google AI, que amplía los créditos y desbloquea los modelos de vídeo más potentes.',
+          'Sí, con límites: cualquier cuenta recibe 50 puntos de Google Flow al día, suficientes para probarlo y generar algunos clips. Sin suscripción, en las horas de más actividad (aproximadamente de 14:00 a 17:00 UTC) puede que no deje generar vídeo, aunque las imágenes siguen disponibles.',
+      },
+      {
+        question: '¿Cuánto cuesta Google Flow?',
+        answer:
+          'Flow no se contrata por separado: va incluido en los planes de IA de Google. En España, Google AI Plus cuesta 4,99 € al mes y añade 200 puntos mensuales; Google AI Pro, 21,99 € al mes con 1.000 puntos; y Google AI Ultra, desde 99,99 € al mes con 10.000 puntos o más.',
       },
       {
         question: '¿Para qué sirve Google Flow?',
