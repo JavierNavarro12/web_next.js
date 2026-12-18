@@ -834,8 +834,8 @@ export const toolDetails: Record<string, ToolDetail> = {
       'Interfaz accesible para diseñadores sin conocimientos de prompts',
     ],
     cons: [
-      'Las mejores funciones requieren suscripción a Creative Cloud',
-      'El sistema de créditos limita el volumen de generaciones',
+      'Las funciones más avanzadas requieren un plan de pago',
+      'Los créditos limitan el vídeo, el audio y los modelos premium',
       'Calidad artística algo por detrás de rivales especializados',
     ],
     pricingNote:
@@ -2347,15 +2347,15 @@ export const toolDetails: Record<string, ToolDetail> = {
       'Controles de cámara: paneos, zooms y ángulos definidos por texto',
       'Gestión de escenas para mantener la coherencia entre planos',
       'Herramientas de imagen de Whisk e ImageFX integradas en el mismo estudio',
-      'Sistema de créditos diarios que renueva sin necesidad de pagar',
+      'Puntos diarios que se renuevan sin necesidad de pagar',
     ],
     pros: [
       'Calidad de imagen y sonido de las más altas del mercado de vídeo generativo',
-      'Se puede probar a diario sin pagar gracias a los créditos gratuitos',
+      'Se puede probar a diario sin pagar gracias a los puntos gratuitos',
       'Pensado para montar secuencias, no solo clips aislados',
     ],
     cons: [
-      'Los créditos se agotan rápido: un clip con Veo consume bastantes',
+      'Los puntos se agotan rápido: un clip con Veo consume bastantes',
       'La disponibilidad y los planes varían según el país',
       'Menos control fino que una suite de edición profesional',
     ],
@@ -2375,7 +2375,7 @@ export const toolDetails: Record<string, ToolDetail> = {
       {
         question: '¿Google Flow es gratis?',
         answer:
-          'Sí, con límites: cualquier cuenta recibe 50 puntos de Google Flow al día, suficientes para probarlo y generar algunos clips. Sin suscripción, en las horas de más actividad (aproximadamente de 14:00 a 17:00 UTC) puede que no deje generar vídeo, aunque las imágenes siguen disponibles.',
+          'Sí, con límites: cualquier cuenta recibe 50 puntos de Google Flow al día, suficientes para probarlo y generar algunos clips. Sin suscripción, en las horas de más actividad (por la tarde en España, aproximadamente de 14:00 a 17:00 UTC) puede que no deje generar vídeo, aunque las imágenes siguen disponibles.',
       },
       {
         question: '¿Cuánto cuesta Google Flow?',

@@ -324,17 +324,20 @@ export const toolPricing: Record<string, ToolPricing> = {
       {
         name: 'Firefly Standard',
         price: '11,17 €/mes',
-        notes: '2.000 créditos al mes: hasta 400 imágenes y 20 vídeos de cinco segundos.',
+        notes:
+          '2.000 créditos al mes, que Adobe equipara a unas 400 imágenes o 20 vídeos de cinco segundos.',
       },
       {
         name: 'Firefly Pro',
         price: '22,36 €/mes',
-        notes: '4.000 créditos al mes: hasta 800 imágenes y 40 vídeos de cinco segundos.',
+        notes:
+          '4.000 créditos al mes, que Adobe equipara a unas 800 imágenes o 40 vídeos de cinco segundos.',
       },
       {
         name: 'Firefly Pro Plus',
         price: '55,91 €/mes',
-        notes: '10.000 créditos al mes: hasta 2.000 imágenes y 100 vídeos de cinco segundos.',
+        notes:
+          '10.000 créditos al mes, que Adobe equipara a unas 2.000 imágenes o 100 vídeos de cinco segundos.',
       },
       {
         name: 'Firefly Premium',
@@ -2022,7 +2025,7 @@ export const toolPricing: Record<string, ToolPricing> = {
     name: 'Google Flow',
     model: 'freemium',
     freeTier:
-      '50 puntos de Google Flow al día sin suscripción. En horas punta (aprox. de 14:00 a 17:00 UTC) puede no dejar generar vídeo sin suscripción; las imágenes siguen disponibles.',
+      '50 puntos de Google Flow al día sin suscripción. En horas punta (por la tarde en España, aprox. de 14:00 a 17:00 UTC) puede no dejar generar vídeo sin suscripción; las imágenes siguen disponibles.',
     plans: [
       {
         name: 'Google AI Plus',
