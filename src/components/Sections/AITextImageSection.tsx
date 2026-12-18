@@ -66,7 +66,7 @@ export default function AITextImageSection({
     },
     {
       name: 'Ideogram',
-      logo: '/logos/ideogram-movil.jpg',
+      logo: '/logos/ideogram-movil.svg',
       description: 'Texto a imagen',
       url: 'https://ideogram.ai',
     },

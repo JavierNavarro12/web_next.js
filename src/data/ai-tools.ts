@@ -183,7 +183,7 @@ export const aiCategories: AICategory[] = [
           },
           {
             name: 'Ideogram',
-            logo: '/logos/ideogram-movil.jpg',
+            logo: '/logos/ideogram-movil.svg',
             image: '/images/ideogram-web.webp',
             description: 'Texto a imagen',
             pricing: 'freemium',
