@@ -685,7 +685,7 @@ export const subcategoryContent: SubcategoryContent[] = [
     sub: 'Branding y logos',
     title: 'Las mejores IA para crear logos y branding',
     intro:
-      'Estas herramientas resuelven una necesidad muy concreta: un proyecto que arranca y necesita una identidad visual decente ya, sin el presupuesto ni los plazos de un estudio. Looka genera logos a partir de tu sector y tus preferencias de estilo, y entrega además un kit de marca con paleta, tipografías y aplicaciones; Brandmark propone identidades completas con variaciones y usos; y Hatchful ofrece un camino rápido y gratuito para salir con un logo y las piezas básicas de redes.',
+      'Estas herramientas resuelven una necesidad muy concreta: un proyecto que arranca y necesita una identidad visual decente ya, sin el presupuesto ni los plazos de un estudio. Looka genera logos a partir de tu sector y tus preferencias de estilo, y entrega además un kit de marca con paleta, tipografías y aplicaciones; Brandmark propone identidades completas con variaciones y usos; y Hatchful, la opción gratuita de Shopify, ya no existe como tal: la sustituye el generador de logos con IA de Shopify, también gratis, que entrega el logo en PNG.',
     body: 'Son la opción sensata para un proyecto pequeño, una marca personal o una validación temprana: entregan algo correcto y coherente en minutos. Lo que no reemplazan es la estrategia de marca —posicionamiento, competencia, promesa— que es lo que hace que una identidad signifique algo. Antes de decidir, comprueba que puedas descargar el logo en vectorial, que la licencia sea comercial y sin límites, y que la marca no sea tan genérica que puedas encontrarla en la web de tu competencia.',
   },
   {

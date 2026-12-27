@@ -1424,15 +1424,14 @@ export const toolPricing: Record<string, ToolPricing> = {
     plans: [
       {
         name: 'Basic Logo Package',
-        price: '20 $ pago unico',
-        notes:
-          'Un archivo PNG del logo, con ediciones ilimitadas de color, fuente y disposicion incluso despues de comprar.',
+        price: '35 $ pago único',
+        notes: 'Un solo archivo PNG del logo, en baja resolución.',
       },
       {
         name: 'Premium Logo Package',
-        price: '65 $ pago unico',
+        price: '72 $ pago único',
         notes:
-          'Multiples formatos y variaciones del logo (vectoriales incluidos) para quien necesita el kit completo de archivos.',
+          'Archivos en alta resolución (PNG, EPS, SVG y PDF), variaciones de color, fondo transparente y cambios ilimitados después de comprar.',
       },
       {
         name: 'Brand Kit Subscription',
@@ -1445,15 +1444,11 @@ export const toolPricing: Record<string, ToolPricing> = {
         price: '129 $/año',
         notes: 'Todo el Brand Kit mas la creacion y alojamiento de una web de marca.',
       },
-      {
-        name: 'Brand Kit Web (Ecommerce)',
-        price: '299 $/año',
-        notes: 'Brand Kit mas web con funciones de tienda online.',
-      },
     ],
     notes:
-      'Los paquetes de logo son pago unico y el Brand Kit es suscripcion facturada anualmente; son productos distintos y compatibles. La web de Looka devuelve 403 a la consulta automatica, asi que los precios se han obtenido mediante busqueda restringida al dominio oficial looka.com (pagina looka.com/pricing y centro de ayuda help.looka.com), coincidentes en dos consultas independientes.',
+      'Los paquetes de logo son de pago único y el Brand Kit es una suscripción que se factura una vez al año. El Brand Kit ya incluye los archivos del logo en alta resolución y vectorial.',
     sourceUrl: 'https://looka.com/pricing/',
+    checkedAt: 'diciembre de 2026',
   },
   Brandmark: {
     name: 'Brandmark',

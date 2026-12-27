@@ -7723,9 +7723,9 @@ export const toolDetails: Record<string, ToolDetail> = {
   },
   Hatchful: {
     name: 'Hatchful',
-    tagline: 'Creador de logos gratuito de Shopify para negocios y tiendas online',
+    tagline: 'Antiguo creador de logos gratuito de Shopify, sustituido por su generador con IA',
     intro:
-      'Hatchful es un generador de logotipos gratuito desarrollado por Shopify. Funciona con un proceso guiado: eliges el sector de tu negocio, el estilo visual y dónde vas a usar el logo, y la herramienta propone varias opciones que puedes ajustar en color, tipografía e icono. Descarga los archivos listos para web y redes sociales, y está especialmente orientado a quien está montando una tienda online o un negocio pequeño.',
+      'Hatchful era un generador de logotipos gratuito desarrollado por Shopify. Funcionaba con un proceso guiado: elegías el sector de tu negocio, el estilo visual y dónde ibas a usar el logo, y la herramienta proponía varias opciones ajustables en color, tipografía e icono. Shopify lo ha sustituido por su generador de logos con IA, también gratuito, que parte del nombre de la marca. Lo que sigue describe cómo era Hatchful.',
     useCases: [
       'Crear un logo gratis para una tienda online',
       'Obtener imágenes de perfil y cabeceras para redes sociales',
@@ -7741,33 +7741,33 @@ export const toolDetails: Record<string, ToolDetail> = {
       'Sin necesidad de registro complejo ni conocimientos de diseño',
     ],
     pros: [
-      'Completamente gratuito, incluida la descarga de archivos',
-      'Muy rápido y sencillo, apto para cualquier usuario',
-      'Genera también los recursos para perfiles sociales',
-      'Respaldado por Shopify, con enfoque claro en comercio electrónico',
+      'Era completamente gratuito, incluida la descarga de archivos',
+      'Era rápido y sencillo, apto para cualquier usuario',
+      'Generaba también los recursos para perfiles sociales',
+      'Tenía el respaldo de Shopify y un enfoque claro en comercio electrónico',
     ],
     cons: [
-      'Opciones de personalización bastante limitadas',
-      'Los logos pueden resultar genéricos y parecidos entre sí',
-      'No entrega archivos vectoriales completos ni kit de marca avanzado',
+      'Ya no está disponible como herramienta propia',
+      'Los logos podían resultar genéricos y parecidos entre sí',
+      'No entregaba archivos vectoriales completos ni kit de marca avanzado',
     ],
     pricingNote:
-      'Hatchful es gratuito: puedes generar el logo y descargar los archivos sin pagar ni introducir tarjeta. Shopify lo ofrece como herramienta de captación para su plataforma de comercio electrónico. Al no haber planes de pago, no hay funciones premium que desbloquear.',
+      'Hatchful era gratuito y ya no está disponible. El generador de logos con IA de Shopify, que lo sustituye, también es gratis: se descarga el logo en PNG de alta resolución a cambio de dejar un correo electrónico.',
     faqs: [
       {
         question: '¿Qué es Hatchful?',
         answer:
-          'Hatchful es el generador de logos gratuito de Shopify. Mediante un proceso guiado por sector y estilo, propone varios logotipos personalizables y permite descargar los archivos listos para usar en una web, una tienda online o los perfiles de redes sociales.',
+          'Hatchful era el generador de logos gratuito de Shopify, con un proceso guiado por sector y estilo. Ya no existe como herramienta propia: su dirección lleva ahora al generador de logos con IA de Shopify, que parte del nombre de la marca y crea varias propuestas.',
       },
       {
         question: '¿Hatchful es realmente gratis?',
         answer:
-          'Sí. Tanto la generación del logo como la descarga de los archivos son gratuitas, sin necesidad de pagar ni introducir una tarjeta. Shopify lo mantiene como herramienta de captación hacia su plataforma de comercio electrónico.',
+          'Lo era, pero ya no está disponible. Su sucesor, el generador de logos con IA de Shopify, también es gratis: eliges una propuesta, la retocas y la recibes en PNG de alta resolución en tu correo.',
       },
       {
         question: '¿Puedo usar el logo de Hatchful en mi negocio?',
         answer:
-          'Sí, está pensado precisamente para eso y puedes emplearlo en tu tienda, tu web y tus redes. Conviene revisar sus condiciones de uso si planeas registrar la marca, ya que los elementos gráficos son plantillas que otros usuarios también pueden generar.',
+          'Se creó para eso, para usarlo en tu tienda, tu web y tus redes. Conviene revisar las condiciones de uso de Shopify si planeas registrar la marca, ya que los elementos gráficos eran plantillas que otros usuarios también podían elegir.',
       },
     ],
   },
