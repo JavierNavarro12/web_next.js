@@ -53,4 +53,8 @@ export const discontinuedTools: Record<string, DiscontinuedTool> = {
     note: 'Google retiró MedLM, la versión comercial de Med-PaLM en su plataforma cloud: el acceso terminó el 29 de septiembre de 2025. Med-PaLM sigue solo como proyecto de investigación, y el sucesor para desarrollar con IA médica de Google es MedGemma, una familia de modelos abiertos.',
     sourceUrl: 'https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes',
   },
+  Hatchful: {
+    note: 'Shopify ya no ofrece Hatchful como herramienta propia: su dirección redirige al generador de logos con IA de Shopify. El sucesor también es gratis, crea las propuestas a partir del nombre de la marca, admite cambios escritos en lenguaje natural y entrega el logo en PNG de alta resolución.',
+    sourceUrl: 'https://www.shopify.com/es-es/herramientas/generador-de-logos',
+  },
 };
