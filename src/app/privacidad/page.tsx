@@ -24,8 +24,8 @@ export default function PrivacyPolicyPage() {
         <div className="bg-black rounded-2xl border border-zinc-800 p-6 md:p-8">
           <h1 className="text-3xl md:text-4xl font-extrabold mb-6">Política de Privacidad</h1>
           <p className="text-zinc-400 mb-8">
-            Fecha de entrada en vigor: 8 de agosto de 2025 · Última actualización: 18 de agosto de
-            2026
+            Fecha de entrada en vigor: 8 de agosto de 2025 · Última actualización: 28 de diciembre
+            de 2026
           </p>
 
           <div className="space-y-8">
@@ -95,6 +95,16 @@ export default function PrivacyPolicyPage() {
                     Si te suscribes a la newsletter, tu email se guarda en Firebase (Google Cloud) y
                     los correos se envían con Resend. No usamos tu email para nada más, y puedes
                     darte de baja desde el enlace incluido en cada correo.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-semibold">EmailJS (formularios)</h3>
+                  <p>
+                    Cuando envías una sugerencia, una opinión o un aviso de error, los datos que
+                    escribes (como tu nombre, tu email y el mensaje) nos llegan por correo a través
+                    de EmailJS. Para evitar envíos masivos limitamos cuántos se pueden hacer al día
+                    desde una misma dirección IP: no guardamos la IP, sino un código cifrado que
+                    cambia cada día, en Firebase (Google Cloud).
                   </p>
                 </div>
                 <div>
