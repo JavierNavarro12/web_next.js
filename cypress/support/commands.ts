@@ -12,8 +12,8 @@
 
 // Helper function to intercept EmailJS (no custom command for now)
 export const interceptEmailJS = () => {
-  cy.intercept('POST', 'https://api.emailjs.com/api/v1.0/email/send', {
+  cy.intercept('POST', '/api/v1.0/email/send', {
     statusCode: 200,
-    body: { status: 'OK' }
-  }).as('emailJS')
-} 
+    body: { status: 'OK' },
+  }).as('emailJS');
+};

@@ -7,11 +7,13 @@ import { EMAILJS_CONFIG } from '../../config/emailjs';
 import MobileHeader from '../Header/MobileHeader';
 import Footer from '../Footer/Footer';
 import { logger } from '../../utils/logger';
+import { sendErrorMessage } from '../../utils/sendErrorMessage';
 import { markSuggested, wasRecentlySuggested } from '../../utils/suggestionDedup';
 
 // Inicializar EmailJS una sola vez
 if (EMAILJS_CONFIG.USER_ID) {
-  emailjs.init(EMAILJS_CONFIG.USER_ID);
+  // Origen '' = nuestra ruta /api/v1.0/email/send, que limita por IP y reenvía a EmailJS
+  emailjs.init(EMAILJS_CONFIG.USER_ID, '');
 } else {
   logger.warn('EmailJS USER_ID no configurado');
 }
@@ -78,7 +80,9 @@ export default function AddAIToolPage({
       }, 3000);
     } catch (error) {
       logger.error('Error al enviar email', error);
-      setErrorMsg('Error al enviar la sugerencia. Por favor, inténtalo de nuevo.');
+      setErrorMsg(
+        sendErrorMessage(error, 'Error al enviar la sugerencia. Por favor, inténtalo de nuevo.'),
+      );
       if (
         process.env.NODE_ENV === 'test' &&
         typeof window !== 'undefined' &&
