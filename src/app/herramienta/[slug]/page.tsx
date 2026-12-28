@@ -41,7 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const year = new Date().getFullYear();
   // Las consultas reales de Search Console preguntan "X es gratis o se paga":
   // el título plantea esa pregunta y la description la responde al instante.
-  const title = discontinuedTools[tool.name]
+  const discontinued = discontinuedTools[tool.name];
+  const title = discontinued
     ? `${tool.name}: cierre, qué pasó y alternativas (${year})`
     : `${tool.name}: ¿es gratis? Precios y alternativas (${year})`;
   const priceAnswer =
@@ -53,9 +54,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           ? `${tool.name} es de pago, sin plan gratuito permanente.`
           : '';
   const tagline = detail ? detail.tagline.replace(/\.?\s*$/, '.') : '';
-  const description = detail
-    ? `${priceAnswer ? `${priceAnswer} ` : ''}${tagline} Precios verificados, ventajas, inconvenientes y alternativas.`
-    : `Ficha de ${tool.name}: qué es, para qué sirve, precios y alternativas en ${tool.subcategory}.`;
+  const description = discontinued
+    ? // Primera frase de la nota: "es gratis" no aplica a algo que ha cerrado
+      `${discontinued.note.split(/\.\s+(?=[A-ZÁÉÍÓÚÑ]|\w+\.com)/)[0].replace(/\.$/, '')}. Qué pasó y qué alternativas hay.`
+    : detail
+      ? `${priceAnswer ? `${priceAnswer} ` : ''}${tagline} Precios verificados, ventajas, inconvenientes y alternativas.`
+      : `Ficha de ${tool.name}: qué es, para qué sirve, precios y alternativas en ${tool.subcategory}.`;
 
   return {
     title,
