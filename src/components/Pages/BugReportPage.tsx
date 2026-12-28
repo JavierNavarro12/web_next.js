@@ -3,10 +3,12 @@ import emailjs from '@emailjs/browser';
 import { EMAILJS_CONFIG } from '../../config/emailjs';
 import Footer from '../Footer/Footer';
 import { logger } from '../../utils/logger';
+import { sendErrorMessage } from '../../utils/sendErrorMessage';
 
 // Inicializar EmailJS una sola vez de forma segura
 if (EMAILJS_CONFIG.USER_ID) {
-  emailjs.init(EMAILJS_CONFIG.USER_ID);
+  // Origen '' = nuestra ruta /api/v1.0/email/send, que limita por IP y reenvía a EmailJS
+  emailjs.init(EMAILJS_CONFIG.USER_ID, '');
 }
 
 interface BugReportPageProps {
@@ -80,7 +82,9 @@ export default function BugReportPage({
         onBack();
       }, 3000);
     } catch (error) {
-      setErrorMsg('Error al enviar el reporte. Por favor, inténtalo de nuevo.');
+      setErrorMsg(
+        sendErrorMessage(error, 'Error al enviar el reporte. Por favor, inténtalo de nuevo.'),
+      );
       logger.error('Error al enviar email de reporte de bug', error);
 
       if (

@@ -4,9 +4,11 @@ import { EMAILJS_CONFIG } from '../../config/emailjs';
 import Footer from '../Footer/Footer';
 import Toast from '../Toast/Toast';
 import { logger } from '../../utils/logger';
+import { sendErrorMessage } from '../../utils/sendErrorMessage';
 
 // Inicializar EmailJS una sola vez desde configuración (sin hardcodear claves)
-emailjs.init(EMAILJS_CONFIG.USER_ID);
+// Origen '' = nuestra ruta /api/v1.0/email/send, que limita por IP y reenvía a EmailJS
+emailjs.init(EMAILJS_CONFIG.USER_ID, '');
 
 interface FeedbackPageProps {
   onBack: () => void;
@@ -74,7 +76,9 @@ export default function FeedbackPage({
     } catch (error) {
       logger.error('Error al enviar email de feedback', error);
       setShowSuccess(false);
-      setErrorMessage('Error al enviar el feedback. Por favor, inténtalo de nuevo.');
+      setErrorMessage(
+        sendErrorMessage(error, 'Error al enviar el feedback. Por favor, inténtalo de nuevo.'),
+      );
     } finally {
       setIsSubmitting(false);
     }

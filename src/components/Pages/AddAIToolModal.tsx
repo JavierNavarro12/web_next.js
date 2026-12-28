@@ -5,10 +5,12 @@ import { XMarkIcon } from '@heroicons/react/24/outline';
 import emailjs from '@emailjs/browser';
 import { EMAILJS_CONFIG } from '../../config/emailjs';
 import { logger } from '../../utils/logger';
+import { sendErrorMessage } from '../../utils/sendErrorMessage';
 import { markSuggested, wasRecentlySuggested } from '../../utils/suggestionDedup';
 
 // Inicializar EmailJS una sola vez desde configuración (sin hardcodear claves)
-emailjs.init(EMAILJS_CONFIG.USER_ID);
+// Origen '' = nuestra ruta /api/v1.0/email/send, que limita por IP y reenvía a EmailJS
+emailjs.init(EMAILJS_CONFIG.USER_ID, '');
 
 interface AddAIToolModalProps {
   isOpen: boolean;
@@ -66,7 +68,9 @@ export default function AddAIToolModal({ isOpen, onClose }: AddAIToolModalProps)
       }, 3000);
     } catch (error) {
       logger.error('Error al enviar email de sugerencia', error);
-      showToast('Error al enviar la sugerencia. Por favor, inténtalo de nuevo.');
+      showToast(
+        sendErrorMessage(error, 'Error al enviar la sugerencia. Por favor, inténtalo de nuevo.'),
+      );
     } finally {
       sendingRef.current = false;
       setIsSending(false);
