@@ -1,0 +1,315 @@
+:root {
+  color-scheme: light;
+  --tinta: #18162a;
+  --gris: #534e5e;
+  --papel: #fffaf0;
+  --amarillo: #ffd319;
+  --rojo: #ac2916;
+  --linea: #cec6b6;
+  --titulo: 'Avenir Next', 'Trebuchet MS', 'DejaVu Sans', sans-serif;
+  font:
+    17px/1.6 'Avenir Next',
+    'Segoe UI',
+    'Trebuchet MS',
+    sans-serif;
+  background: var(--papel);
+  color: var(--tinta);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: var(--rojo);
+  font-weight: 680;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+a:focus-visible {
+  outline: 3px solid #2853a9;
+  outline-offset: 5px;
+}
+.ancho {
+  width: min(1080px, 90%);
+  margin-inline: auto;
+}
+.cabecera,
+.firma,
+nav,
+.pie,
+.pie div + div {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 36px);
+  flex-wrap: wrap;
+}
+.cabecera,
+.pie {
+  justify-content: space-between;
+}
+.cabecera {
+  padding-block: 20px;
+}
+.firma,
+nav a {
+  color: var(--tinta);
+  text-decoration: none;
+}
+.firma {
+  font: 900 1.36rem/1.1 var(--titulo);
+  letter-spacing: -0.05em;
+  gap: 13px;
+}
+.firma img {
+  border-radius: 50%;
+  border: 2px solid;
+}
+nav a {
+  font-size: 0.92rem;
+  padding-block: 6px;
+  border-bottom: 3px solid transparent;
+}
+nav a[aria-current],
+nav a:hover {
+  border-color: var(--rojo);
+}
+.saltar {
+  position: absolute;
+  top: -150%;
+  background: var(--papel);
+  padding: 10px;
+  z-index: 5;
+}
+.saltar:focus {
+  top: 0;
+}
+header,
+.hero {
+  border-bottom: 2px solid var(--tinta);
+}
+.hero {
+  background: var(--amarillo);
+}
+.portada {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(48px, 6.5vw, 95px);
+}
+.rotulo,
+.fecha {
+  font-size: 0.82rem;
+  font-weight: 720;
+}
+.rotulo {
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titulo);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.5rem, 6.4vw, 5.1rem);
+  margin-block: 14px 22px;
+  letter-spacing: -0.068em;
+}
+h1 em {
+  display: block;
+  color: var(--rojo);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.12em;
+  line-height: 0.98;
+  font-weight: bold;
+}
+h2 {
+  font-size: clamp(1.7rem, 3.8vw, 2.55rem);
+  margin-bottom: 28px;
+}
+h3,
+.legal h2 {
+  font-size: 1.36rem;
+  letter-spacing: -0.032em;
+  line-height: 1.24;
+  margin: 0;
+}
+.intro {
+  max-width: 57ch;
+  font-size: clamp(1.08rem, 1.56vw, 1.26rem);
+  line-height: 1.52;
+}
+.accion {
+  margin-top: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--tinta);
+  color: var(--papel);
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+.accion span {
+  font-size: 1.42rem;
+  line-height: 1;
+}
+.accion:hover {
+  background: #39344c;
+}
+.dibujo {
+  justify-self: center;
+  transform: rotate(5deg);
+  width: min(92%, 285px);
+  position: relative;
+}
+.dibujo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 4px solid var(--tinta);
+  box-shadow: -7px 8px 0 var(--tinta);
+}
+.dibujo:after {
+  content: '';
+  position: absolute;
+  right: -5%;
+  top: -4%;
+  width: 21%;
+  aspect-ratio: 1;
+  background: var(--tinta);
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}
+.contenido,
+.legal {
+  padding-block: clamp(42px, 6vw, 84px);
+}
+section {
+  border-top: 1px solid var(--linea);
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 6%;
+  padding-block: 30px;
+}
+section p {
+  max-width: 65ch;
+  color: #393449;
+}
+section p + p {
+  margin-top: 1em;
+}
+.legal h1 {
+  font-size: clamp(2.1rem, 5.6vw, 4.2rem);
+}
+.legal .rotulo {
+  color: var(--rojo);
+}
+.fecha {
+  margin-block: 18px 35px;
+  color: var(--gris);
+}
+footer {
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.89rem;
+}
+.pie {
+  padding-block: 32px;
+}
+.pie a {
+  color: var(--amarillo);
+}
+.pie a:focus-visible {
+  outline-color: var(--amarillo);
+}
+@media (max-width: 780px) {
+  .cabecera {
+    padding-block: 16px;
+    gap: 9px;
+  }
+  section {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-block: 24px;
+  }
+  .dibujo {
+    width: min(86%, 200px);
+  }
+  .portada {
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+  }
+  .pie div + div {
+    gap: 12px 18px;
+  }
+}
+@media (max-width: 620px) {
+  .portada {
+    display: block;
+    position: relative;
+    padding-block: 36px 44px;
+  }
+  .rotulo {
+    font-size: 0.73rem;
+  }
+  .portada h1 {
+    max-width: 70%;
+    font-size: clamp(2.1rem, 8vw, 3rem);
+  }
+  .dibujo {
+    position: absolute;
+    right: 2%;
+    top: 75px;
+    width: 24%;
+  }
+  .dibujo img {
+    border-width: 2px;
+    box-shadow: -3px 4px 0 var(--tinta);
+  }
+  .accion {
+    margin-top: 22px;
+    padding: 12px 16px;
+  }
+  nav {
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  nav a {
+    font-size: clamp(0.8rem, 3.75vw, 0.94rem);
+  }
+  .firma img {
+    width: 39px;
+    height: 39px;
+  }
+  .pie div + div {
+    display: grid;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .accion {
+    transition: background 0.18s ease-out;
+  }
+  .accion span {
+    transition: transform 0.18s ease-out;
+  }
+  .accion:hover span {
+    transform: translateX(4px);
+  }
+}
